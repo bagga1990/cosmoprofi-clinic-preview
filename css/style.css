@@ -1040,7 +1040,7 @@ main{display:block;padding-bottom:100px;background:var(--bg)}
 
 /* ---------- первый экран: одна тёплая панель, фото растворяется в фоне ---------- */
 .hero2{position:relative;isolation:isolate;overflow:hidden;border-radius:calc(var(--r) + 6px);min-height:clamp(620px,calc(100vh - 100px),920px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-rows:1fr auto;padding:clamp(28px,4vw,72px);background:linear-gradient(100deg,#F8F3ED 0%,#F0E4D8 34%,#DFC2A8 68%,#D6B496 100%)}
-.hero2__photo{position:absolute;right:0;top:0;width:60%;height:100%;object-fit:cover;object-position:50% 18%;z-index:-2;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 32%);mask-image:linear-gradient(90deg,transparent 0%,#000 32%);animation:hero-photo 1.6s var(--ease) both}
+.hero2__photo{position:absolute;right:0;top:0;width:74%;height:100%;object-fit:cover;object-position:100% 30%;z-index:-2;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 32%);mask-image:linear-gradient(90deg,transparent 0%,#000 32%);animation:hero-photo 1.6s var(--ease) both}
 @keyframes hero-photo{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
 .hero2__lines{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .hero2__lines path{fill:none;stroke:rgba(162,98,74,.5);stroke-width:1.3;vector-effect:non-scaling-stroke;stroke-dasharray:3000;stroke-dashoffset:3000;animation:hero-draw 3s .4s var(--ease) forwards}
@@ -1062,7 +1062,7 @@ main{display:block;padding-bottom:100px;background:var(--bg)}
 .btn--glass{background:rgba(255,255,255,.5);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 @media (max-width:960px){
   .hero2{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;min-height:0;padding:min(78vw,520px) 22px 24px;gap:20px}
-  .hero2__photo{width:100%;height:min(92vw,600px);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+  .hero2__photo{width:100%;height:min(92vw,600px);object-position:78% 20%;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
   .hero2__proof,.hero2__addr{grid-column:1;grid-row:auto;justify-self:start;justify-content:flex-start}
 }
 
