@@ -1387,7 +1387,8 @@ a.mega__title:hover svg{transform:translateX(3px) rotate(-45deg);color:var(--cop
 .bm.is-open .bm__overlay{opacity:1}
 .bm__panel{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);width:min(1080px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:28px;background:#2B1814;isolation:isolate;box-shadow:0 40px 90px -30px rgba(10,5,3,.6);clip-path:inset(18% 6% 0 6% round 28px);transform:translateY(40px);opacity:0;transition:clip-path .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1),opacity .3s}
 .bm.is-open .bm__panel{clip-path:inset(0 0 0 0 round 28px);transform:none;opacity:1}
-.bm__panel::before{content:"";position:absolute;inset:-12%;z-index:-1;pointer-events:none;filter:blur(30px);background:
+/* свечение в рамке окна: выступ за край давал прокрутку окна (03.12) */
+.bm__panel::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;filter:blur(30px);background:
   linear-gradient(120deg,transparent 22%,rgba(250,232,212,.36) 32%,rgba(255,246,236,.52) 35%,transparent 46%),
   radial-gradient(55% 80% at 0% 100%,rgba(214,178,146,.5),transparent 60%)}
 .bm__aside .booking__aside{height:100%}
@@ -1444,6 +1445,9 @@ html{scrollbar-gutter:stable}
 :focus-visible{outline:2px solid var(--copper);outline-offset:3px;border-radius:6px}
 .btn:focus-visible{outline-offset:3px;border-radius:999px}
 .map .map__open{position:absolute;right:20px;bottom:20px}
+/* настоящая Яндекс Карта вместо схемы (03.12) */
+.map > iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.map{min-height:460px}
 .fv__note svg{color:var(--copper)}
 .consent input{width:22px;height:22px;margin-top:-1px}
 .consent{min-height:24px}
