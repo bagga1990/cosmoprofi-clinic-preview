@@ -1277,6 +1277,16 @@ a:hover > .logo-2gis--on{display:inline}
 @media (max-width:640px){.promo-big{grid-template-columns:minmax(0,1fr)}.promo-big__img{min-height:220px}}
 .promo-mini img{width:46%;right:-6px;top:-4px}
 .promo-mini__title{max-width:92%}
+/* акции с фото (03.12): фото сверху, скидка поверх фото */
+.promo-mini{padding:8px 8px 14px}
+.promo-mini img{position:static;display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:10px;mix-blend-mode:normal;opacity:1;transform:none;margin-bottom:6px}
+.promo-mini:hover img{transform:none}
+.promo-mini__tag{position:absolute;left:16px;top:16px;z-index:1}
+.promo-mini .promo-demo{position:absolute;right:16px;top:16px;z-index:1}
+.promo-mini__title,.promo-mini__term{padding-inline:8px}
+.promo-big__img{background:#EFE6DC;overflow:hidden}
+.promo-big__img img{inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:normal;transition:transform .9s var(--ease)}
+.promo-big:hover .promo-big__img img{transform:scale(1.03)}
 .steps .step__tag{position:static;grid-area:auto;grid-column:1 / -1;justify-self:start;margin-top:14px;white-space:normal}
 
 /* ---------- подвал: COSMO PROFI поднимается по буквам за ~0,8 с ---------- */
