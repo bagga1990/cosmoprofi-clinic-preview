@@ -690,37 +690,58 @@ a.pc:hover .ico{background:var(--copper-soft);color:var(--copper-dk)}
 
 /* ===== Важно знать: один песочный лист, часть — колонка, заголовок сразу над своим текстом =====
    От текста не зависит: число колонок — по числу карточек, противопоказания — по классу card--rose */
-.know{display:grid;grid-template-columns:minmax(0,1fr);background:var(--tint-sand);border-radius:calc(var(--r) + 6px);overflow:hidden}
-.know > .know__card{min-width:0;margin:-1px 0 0 -1px;padding:24px 20px;border:0 solid color-mix(in srgb,var(--ink) 10%,transparent);border-width:1px 0 0 1px;border-radius:0;background:none;font-size:16px;line-height:1.5;overflow-wrap:break-word}
-.know > .card--rose{background:var(--tint-rose)}
+/* «Важно знать»: слева песочная панель «после процедуры» строками, справа тёмная карточка «кому нельзя» */
+.know{display:grid;grid-template-columns:minmax(0,1fr);gap:0;counter-reset:know}
+.know > .know__card{min-width:0;margin:0;padding:28px 24px;border:0;border-radius:0;background:var(--tint-sand);font-size:16px;line-height:1.5;overflow-wrap:break-word;counter-increment:know}
+.know > .know__card:first-child{border-radius:calc(var(--r) + 6px) calc(var(--r) + 6px) 0 0}
+.know > .know__card:not(.card--rose) + .know__card:not(.card--rose){border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.know > .know__card:nth-last-child(2){border-radius:0 0 calc(var(--r) + 6px) calc(var(--r) + 6px)}
 .know__head .ico{display:none}
-.know .know__head h3{margin:0 0 12px;font-size:22px;line-height:1.2;text-wrap:balance}
-.know .card--rose h3{color:var(--copper-dk)}
-.know .know__card > :not(.know__head){max-width:34em}
+.know .know__head h3{margin:0 0 14px;font-size:22px;line-height:1.2;text-wrap:balance}
+.know .know__head h3::before{content:counter(know,decimal-leading-zero);display:block;margin-bottom:10px;font:500 13px/1 var(--f-text);letter-spacing:.04em;color:var(--copper)}
+.know .know__card > :not(.know__head){max-width:36em}
 .know .know__card :is(p,li){color:var(--ink);text-wrap:pretty}
-.know .bul{gap:8px}
+.know .bul{gap:0}
+.know .bul li{padding:10px 0 10px 22px;border-bottom:1px solid color-mix(in srgb,var(--ink) 9%,transparent)}
+.know .bul li:last-child{border-bottom:0}
+.know .bul li::before{top:calc(10px + .62em)}
 .know .tbd{font-weight:600;white-space:nowrap}
 .know__nw{white-space:nowrap}
-.know .know__card > .know__aside{margin-top:18px;font-size:15px;line-height:1.45}
+.know .know__card > .know__aside{margin-top:16px;font-size:15px;line-height:1.45;color:var(--ink-2)}
+/* кому нельзя — тёмная, как первый экран и запись */
+.know > .card--rose{display:flex;flex-direction:column;margin-top:12px;border-radius:calc(var(--r) + 6px);background:#2B1814;color:#FBF6EF}
+.know > .card--rose .know__head h3{color:#FBF6EF}
+.know > .card--rose .know__head h3::before{color:#D9A58C}
+.know .card--rose :is(p,li){color:rgba(251,246,239,.88)}
+.know .card--rose .bul li{border-bottom-color:rgba(255,236,214,.14)}
+.know .card--rose .bul li::before{background:#D9A58C}
+.know .card--rose .know__chips span{background:rgba(255,236,214,.1);color:#FBF6EF}
+.know .card--rose .know__card > .know__aside,.know > .card--rose > .know__aside{color:rgba(240,222,204,.72)}
+.know .card--rose .tbd{background:rgba(255,236,214,.16);color:#FBF6EF}
+.know__cta{align-self:flex-start;margin-top:auto}
+.know > .card--rose > .know__aside + .know__cta{margin-top:22px}
+@supports (margin-top:auto){.know > .card--rose > .know__aside{margin-bottom:0}}
 /* телефон при осложнениях: крупно и с новой строки, точка после него остаётся рядом */
 .know__card a[href^="tel:"]{display:inline;padding:10px 0;border:0;font:500 22px/0 var(--f-head);letter-spacing:-.01em;white-space:nowrap;color:var(--copper-dk);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,var(--copper) 40%,transparent);text-underline-offset:7px}
 .know__card a[href^="tel:"]:hover{text-decoration-color:currentColor}
 .know__card a[href^="tel:"]::before{content:"\A";white-space:pre}
 .know__card a[href^="tel:"]::after{content:"";display:inline-block;height:34px}
-@media (min-width:641px) and (max-width:1099px){  /* узко для колонок: заголовок слева, вплотную к своему тексту */
-  .know > .know__card{display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-rows:repeat(8,auto) 1fr;column-gap:24px;align-items:start;padding:28px}
-  .know .know__head{grid-row:1 / span 9}
-  .know .know__card > :not(.know__head){grid-column:2}
+@media (min-width:641px){
+  .know > .know__card:not(.card--rose){display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-rows:repeat(8,auto) 1fr;column-gap:32px;align-items:start;padding:32px clamp(28px,3vw,44px)}
+  .know > .know__card:not(.card--rose) .know__head{grid-row:1 / span 9}
+  .know > .know__card:not(.card--rose) > :not(.know__head){grid-column:2}
+  .know > .know__card:not(.card--rose) > .bul:first-child,.know > .know__card:not(.card--rose) > .know__head + .bul{margin-top:-10px}
+  .know > .card--rose{padding:32px clamp(28px,3vw,44px)}
 }
 @media (min-width:1100px){
-  .know{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .know:has(> :nth-child(2):last-child),.know:has(> :nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
-  .know > :nth-child(n+5):last-child:nth-child(3n+1){grid-column:span 3}
-  .know > :nth-child(n+5):last-child:nth-child(3n+2){grid-column:span 2}
-  .know > .know__card{padding:clamp(24px,2.4vw,44px)}
-  .know .know__head h3{margin-bottom:18px;font-size:clamp(22px,1.7vw,28px)}
+  .know{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);column-gap:12px}
+  .know > .know__card:not(.card--rose){grid-column:1}
+  .know > .card--rose{grid-column:2;grid-row:1 / span 2;margin-top:0;padding:32px clamp(28px,3vw,44px)}
+  .know:has(> :nth-child(4):last-child) > .card--rose{grid-row:1 / span 3}
+  .know:has(> :nth-child(2):last-child) > .card--rose{grid-row:1}
+  .know .know__head h3{font-size:clamp(22px,1.7vw,28px)}
+  .know > .card--rose .know__head h3{font-size:clamp(26px,2.1vw,34px);margin-bottom:18px}
 }
-@media (min-width:1440px){.know:has(> :nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}
 .ico--white{background:var(--white)}
 /* чипы: ими пользуется и блок коллагеностимуляторов на «Уколах красоты» */
 .know__chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -802,15 +823,14 @@ a.pc:hover .ico{background:var(--copper-soft);color:var(--copper-dk)}
 .coll__intro{display:flex;flex-direction:column;gap:16px;max-width:640px}
 .coll__intro h3{font-size:clamp(30px,3.2vw,48px);line-height:1.05;letter-spacing:-.02em}
 .coll__lead{color:var(--ink-2);font-size:16px}
-.coll__price{display:flex;flex-direction:column;gap:8px;text-align:right}
-.coll__price span{font-size:13px;color:var(--ink-2)}
-.coll__price b{font:400 clamp(34px,3.6vw,56px)/1 var(--f-head);letter-spacing:-.03em;white-space:nowrap}
-.coll__facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #DDD4C8}
-.coll__facts li{padding:24px 28px 0 0;display:flex;flex-direction:column;gap:8px}
-.coll__facts li + li{padding-left:28px;border-left:1px solid #DDD4C8}
-.coll__n{font:400 clamp(36px,3.4vw,52px)/1 var(--f-head);color:var(--copper);letter-spacing:-.03em;margin-bottom:10px}
-.coll__facts b{font:500 18px/1.2 var(--f-head);color:var(--ink)}
-.coll__facts li > span:last-child{font-size:15px;line-height:1.45;color:var(--ink-2);max-width:320px}
+.coll__who{font-size:14px;color:var(--ink-2)}
+.coll__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.coll__item{background:var(--white);border-radius:14px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:6px;min-height:170px}
+.coll__item h4{margin:0;font:500 22px/1.2 var(--f-head);letter-spacing:-.01em}
+.coll__item p{margin:0;font-size:14px;line-height:1.4;color:var(--ink-2)}
+.coll__row{margin-top:auto;padding-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.coll__row b{font:400 28px/1 var(--f-head);letter-spacing:-.02em;white-space:nowrap}
+.coll__row .btn{padding:10px 16px;font-size:14px}
 .coll__bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-top:28px;border-top:1px solid #DDD4C8}
 .coll__contra > p:first-child{font-size:14px;font-weight:500;margin-bottom:10px}
 .coll__contra .know__chips span{border-color:#E2DAD0;background:var(--tint-cream)}
@@ -822,10 +842,7 @@ a.pc:hover .ico{background:var(--copper-soft);color:var(--copper-dk)}
   .cn-grid > *{flex-basis:calc(50% - var(--gap))}
 }
 @media (max-width:960px){
-  .coll__facts{grid-template-columns:minmax(0,1fr)}
-  .coll__facts li,.coll__facts li + li{padding:20px 0;border-left:0}
-  .coll__facts li + li{border-top:1px solid #DDD4C8}
-  .coll__price{text-align:left}
+  .coll__list{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fv{min-height:0;padding-top:300px}
 }
 @media (max-width:640px){
@@ -836,6 +853,8 @@ a.pc:hover .ico{background:var(--copper-soft);color:var(--copper-dk)}
   .fv__card{padding:20px}
   .fv__card .btn{width:100%;white-space:normal}
   .coll{padding:28px 20px}
+  .coll__list{grid-template-columns:minmax(0,1fr)}
+  .coll__item{min-height:0}
   .coll__foot .btn{flex:1 1 100%}
 }
 @media (max-width:640px){
@@ -857,7 +876,7 @@ a.pc:hover .ico{background:var(--copper-soft);color:var(--copper-dk)}
 @media (max-width:760px){.legal{padding:24px 20px}}
 
 /* анализы: панель поиска и вкладок, список */
-.an-toc{margin:var(--gap) 0 0}
+.an-toc{margin:88px 0 0}
 .an-toc .search{flex:0 0 300px;max-width:300px}
 .an-toc .search input{height:44px;background:var(--tint-sand);box-shadow:none;padding-left:44px;font-size:14px}
 .an-toc .search input:focus{background:var(--white);box-shadow:inset 0 0 0 1.5px var(--ink)}
@@ -1932,4 +1951,62 @@ main p > a[href^="mailto:"],main li > a[href^="mailto:"]{display:inline}
   .p-hero__lead{font-size:15.5px}
   .proc-table__name{font-size:15px}
   main details > summary{font-size:15px}
+}
+
+.p-hero--full .chip-btn{background:rgba(255,236,214,.1);box-shadow:inset 0 0 0 1px rgba(255,236,214,.25);color:#FBF6EF}
+.p-hero--full .chip-btn:hover{background:rgba(255,236,214,.2)}
+.p-hero--full .note{color:rgba(240,222,204,.72)}
+.p-hero--full .toc__in{gap:6px;align-content:flex-start;height:auto}
+@media (max-width:640px){.an-toc{margin-top:56px}}
+/* поиск на тёмном герое — полупрозрачный */
+.p-hero--full .search input{background:rgba(255,236,214,.08);box-shadow:inset 0 0 0 1px rgba(255,236,214,.22);color:#FBF6EF;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.p-hero--full .search input::placeholder{color:rgba(240,222,204,.6)}
+.p-hero--full .search input:hover{box-shadow:inset 0 0 0 1px rgba(255,236,214,.38)}
+.p-hero--full .search input:focus{background:rgba(255,236,214,.13);box-shadow:inset 0 0 0 1.5px rgba(255,236,214,.6)}
+.p-hero--full .search svg{color:rgba(240,222,204,.75);z-index:1;pointer-events:none}
+/* карточка специалиста с подсказкой «когда к нему» */
+.doers:has(> .doer--when:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.doer--when{grid-template-columns:150px minmax(0,1fr);gap:24px;padding:12px}
+.doer--when img{width:150px;height:190px}
+.doer--when .doer__body{padding:14px 14px 10px 0}
+.doer--when .doer__name{font-size:22px}
+.doer--when .doer__role{font-size:14px}
+.doer__when{margin:14px 0 18px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--ink);text-wrap:pretty}
+@media (max-width:640px){
+  .doers:has(> .doer--when:nth-child(2):last-child){grid-template-columns:minmax(0,1fr)}
+  .doer--when{grid-template-columns:110px minmax(0,1fr);gap:16px}
+  .doer--when img{width:110px;height:150px}
+  .doer--when .doer__name{font-size:19px}
+}
+/* «Важно знать» с фото: слева фото, справа три раздела одного вида и полоса с телефоном */
+.care{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px}
+.care__ph{margin:0;position:relative;min-height:100%;border-radius:calc(var(--r) + 6px);overflow:hidden;background:var(--tint-stone)}
+.care__ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.care__card{display:flex;flex-direction:column;overflow:hidden;border-radius:calc(var(--r) + 6px);background:var(--white)}
+.care__sec{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding:30px clamp(28px,3vw,40px)}
+.care__sec + .care__sec{border-top:1px solid var(--line)}
+.care__sec h3{margin:0;font-size:22px;line-height:1.2;text-wrap:balance}
+.care__sec h3 small{display:block;margin-bottom:8px;font:500 12px/1 var(--f-text);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.care__sec--no h3{color:var(--copper-dk)}
+.care__body{font-size:16px;line-height:1.5}
+.care__body > * + *{margin-top:10px}
+.care__body :is(p,li){color:var(--ink);text-wrap:pretty}
+.care__body .bul{gap:8px;margin-top:10px!important}
+.care__body .bul li::before{width:7px;height:7px}
+.care__sec--no .bul li::before{background:none;border:1.5px solid var(--copper);width:6px;height:6px}
+.care__body .know__aside{font-size:15px;line-height:1.45;color:var(--ink-2)}
+.care__body .know__chips span{background:var(--tint-sand);border:0}
+.care__body .tbd{font-weight:600}
+.care__foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px clamp(28px,3vw,40px);background:var(--tint-sand)}
+.care__foot p{margin:0;font-size:15px;color:var(--ink-2)}
+.care__tel{font:500 20px/1.3 var(--f-head);letter-spacing:-.01em;white-space:nowrap;color:var(--copper-dk);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,var(--copper) 40%,transparent);text-underline-offset:6px}
+.care__tel:hover{text-decoration-color:currentColor}
+@media (max-width:960px){
+  .care{grid-template-columns:minmax(0,1fr)}
+  .care__ph{min-height:0;aspect-ratio:4 / 3}
+}
+@media (max-width:640px){
+  .care__sec{grid-template-columns:minmax(0,1fr);gap:14px;padding:24px 20px}
+  .care__foot{flex-direction:column;align-items:stretch;padding:20px}
+  .care__foot .btn{width:100%}
 }
