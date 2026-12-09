@@ -2086,9 +2086,10 @@ h2.h2,.sec-head h2,.block__head h2,.cn-split__side .block__head h2,.tm__intro h2
 
 /* 6. шапка и оглавление уезжают вместе, одним движением */
 .header{transition:transform var(--t2) var(--ease-io),box-shadow var(--t1) var(--ease)}
-.toc,.ptoc{transition:transform var(--t2) var(--ease-io)}
-.hdr-hidden .toc{top:76px;transform:translateY(-76px)}
-@media (min-width:1181px){.hdr-hidden .ptoc{top:84px;transform:translateY(-68px)}}
+/* двигаем top, а не transform: сдвиг работает только когда блок прилип, в обычном потоке он идёт вровень с соседями */
+.toc,.ptoc{transition:top var(--t2) var(--ease-io)}
+.hdr-hidden .toc{top:0;transform:none}
+@media (min-width:1181px){.hdr-hidden .ptoc{top:16px;transform:none}}
 .mbar{transition-duration:var(--t2)}
 
 /* 7. мега-меню быстрее */
