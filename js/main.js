@@ -1,5 +1,6 @@
 // Cosmo Profi — главная: шапка, карусели, появление блоков, форма записи
 (function () {
+  var SMOOTH = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
   var header = document.querySelector('.header');
   var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -39,7 +40,7 @@
     };
     arrows.addEventListener('click', function (e) {
       var btn = e.target.closest('[data-dir]');
-      if (btn) track.scrollBy({ left: step() * Number(btn.dataset.dir), behavior: 'smooth' });
+      if (btn) track.scrollBy({ left: step() * Number(btn.dataset.dir), behavior: SMOOTH });
     });
     track.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
@@ -128,7 +129,7 @@
       };
       tocArrows.addEventListener('click', function (e) {
         var btn = e.target.closest('[data-dir]');
-        if (btn) tocTrack.scrollBy({ left: tocTrack.clientWidth * 0.7 * Number(btn.dataset.dir), behavior: 'smooth' });
+        if (btn) tocTrack.scrollBy({ left: tocTrack.clientWidth * 0.7 * Number(btn.dataset.dir), behavior: SMOOTH });
       });
       tocTrack.addEventListener('scroll', tocUpdate, { passive: true });
       window.addEventListener('resize', tocUpdate);
@@ -142,8 +143,8 @@
           tocLinks.forEach(function (l) {
             var on = l.getAttribute('href') === '#' + en.target.id;
             l.classList.toggle('is-on', on);
-            if (on && window.pageYOffset > 300 && l.closest('.toc')) l.parentNode.scrollTo({ left: l.offsetLeft - l.parentNode.clientWidth / 2 + l.offsetWidth / 2, behavior: 'smooth' });
-            if (on && l.closest('.ptoc')) { var box = l.closest('.ptoc'); if (l.offsetTop < box.scrollTop || l.offsetTop > box.scrollTop + box.clientHeight - 40) box.scrollTo({ top: l.offsetTop - box.clientHeight / 3, behavior: 'smooth' }); }
+            if (on && window.pageYOffset > 300 && l.closest('.toc')) l.parentNode.scrollTo({ left: l.offsetLeft - l.parentNode.clientWidth / 2 + l.offsetWidth / 2, behavior: SMOOTH });
+            if (on && l.closest('.ptoc')) { var box = l.closest('.ptoc'); if (l.offsetTop < box.scrollTop || l.offsetTop > box.scrollTop + box.clientHeight - 40) box.scrollTo({ top: l.offsetTop - box.clientHeight / 3, behavior: SMOOTH }); }
           });
         });
       }, { rootMargin: '-40% 0px -55% 0px' });
@@ -267,6 +268,7 @@
       anTab = a.dataset.tab;
       history.replaceState(null, '', anTab === 'all' ? location.pathname : '#' + anTab);
       anApply();
+      if (!still && anList.animate) anList.animate([{ opacity: .55 }, { opacity: 1 }], { duration: 200, easing: 'cubic-bezier(.23,1,.32,1)' });
       a.scrollIntoView({ block: 'nearest', inline: 'center' });
       anTop();
     });
@@ -287,7 +289,7 @@
       };
       anArrows.addEventListener('click', function (e) {
         var btn = e.target.closest('[data-dir]');
-        if (btn) anTrack.scrollBy({ left: anTrack.clientWidth * 0.7 * Number(btn.dataset.dir), behavior: 'smooth' });
+        if (btn) anTrack.scrollBy({ left: anTrack.clientWidth * 0.7 * Number(btn.dataset.dir), behavior: SMOOTH });
       });
       anTrack.addEventListener('scroll', anArrowsUpdate, { passive: true });
       window.addEventListener('resize', anArrowsUpdate);
@@ -314,9 +316,9 @@
   // появление при прокрутке: карточки в ряду идут по очереди, после этого классы снимаются,
   // чтобы задержка и transform не мешали наведению
   var calm = !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var STEP = 70, MAX_STEP = 4;
+  var STEP = 60, MAX_STEP = 4;
   if (!calm) {
-    document.querySelectorAll('.rel-grid.reveal,.doers.reveal,.cn-grid.reveal,.pc-grid.reveal,.steps.reveal').forEach(function (grid) {
+    document.querySelectorAll('.rel-grid.reveal,.doers.reveal,.cn-grid.reveal,.pc-grid.reveal,.steps.reveal,.care__card.reveal').forEach(function (grid) {
       grid.classList.remove('reveal');
       Array.prototype.forEach.call(grid.children, function (el, i) {
         el.classList.add('rise');
@@ -350,7 +352,7 @@
   }
 
 
-  // ---------- живые кнопки: заливка от курсора, перекат текста, кружок со стрелкой, магнит ----------
+  // ---------- живые кнопки: заливка от курсора и кружок со стрелкой ----------
   var fine = matchMedia('(pointer: fine)').matches;
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function enhanceButton(b) {
@@ -362,16 +364,6 @@
       if (n.nodeType === 3 && !n.textContent.trim()) { b.removeChild(n); return; }
       parts.push(n);
     });
-    if (parts.length) {
-      var roll = document.createElement('span');
-      roll.className = 'btn__roll';
-      var a = document.createElement('span'), c = document.createElement('span');
-      parts.forEach(function (n) { a.appendChild(n); });
-      c.innerHTML = a.innerHTML;
-      c.setAttribute('aria-hidden', 'true');
-      roll.appendChild(a); roll.appendChild(c);
-      b.insertBefore(roll, b.firstChild);
-    }
     if (arr && b.classList.contains('btn--lg')) {
       var ic = document.createElement('i');
       ic.className = 'btn__ic';
@@ -384,14 +376,7 @@
       b.style.setProperty('--y', (e.clientY - r.top) + 'px');
     };
     b.addEventListener('pointerenter', at);
-    b.addEventListener('pointerleave', function (e) { at(e); b.style.transform = ''; });
-    if (fine && !still && b.classList.contains('btn--lg')) {
-      b.addEventListener('pointermove', function (e) {
-        var r = b.getBoundingClientRect();
-        var dx = (e.clientX - r.left - r.width / 2) * 0.12, dy = (e.clientY - r.top - r.height / 2) * 0.25;
-        b.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
-      });
-    }
+    b.addEventListener('pointerleave', at);
   }
   document.querySelectorAll('.btn').forEach(enhanceButton);
   new MutationObserver(function (list) {
@@ -424,7 +409,7 @@
         if (moved) {
           tr.classList.remove('is-drag');
           var card = tr.firstElementChild, w = card ? card.getBoundingClientRect().width + 6 : 1;
-          tr.scrollTo({ left: Math.round(tr.scrollLeft / w) * w, behavior: 'smooth' });
+          tr.scrollTo({ left: Math.round(tr.scrollLeft / w) * w, behavior: SMOOTH });
         }
       });
       tr.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
