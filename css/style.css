@@ -2173,3 +2173,10 @@ h2.h2,.sec-head h2,.block__head h2,.cn-split__side .block__head h2,.tm__intro h2
 .ptoc__list a.is-off,#toc-track a.is-off{opacity:.4}
 @media (min-width:1181px){.ptoc .pq{margin-bottom:10px}.ptoc__list .ptoc__group:first-child{margin-top:16px}}
 @media (min-width:1101px){.p-hero--nophoto .p-hero__side .facts > div:last-child{padding-right:0}}
+
+/* ---------- акции: CTA на профиль в Яндекс Картах (09.12.2026) ---------- */
+.promo-band--cta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:clamp(24px,4vw,64px)}
+.promo-band--cta h2 .muted{display:block;color:rgba(240,222,204,.6)}
+.promo-band--cta p{max-width:520px;margin-top:18px;color:rgba(251,246,239,.8);font-size:16px;line-height:1.5}
+.promo-band--cta > .btn{align-self:end}
+@media (max-width:760px){.promo-band--cta{grid-template-columns:1fr}.promo-band--cta > .btn{justify-self:start}}
