@@ -92,11 +92,13 @@
   });
 
   // прайс: поиск и активный раздел в оглавлении
-  var priceQ = document.getElementById('price-q');
-  if (priceQ) {
+  var priceQs = document.querySelectorAll('.js-price-q');
+  if (priceQs.length) {
     var secs = document.querySelectorAll('.psec');
-    priceQ.addEventListener('input', function () {
-      var q = priceQ.value.trim().toLowerCase();
+    var priceList = document.getElementById('price-list');
+    var priceFilter = function (src) {
+      priceQs.forEach(function (i) { if (i !== src) i.value = src.value; });
+      var q = src.value.trim().toLowerCase();
       var any = false;
       secs.forEach(function (sec) {
         var hit = 0;
@@ -114,7 +116,18 @@
         g.hidden = !g.querySelector('.psec:not([hidden])');
         g.querySelector('.pgroup__head').hidden = !!q;
       });
-    });
+      // результаты сразу под строкой поиска: если список ушёл выше экрана, возвращаем к его началу
+      var bar = src.closest('.toc');
+      var offset = (bar ? bar.offsetHeight : 0) + 96; // при прокрутке вверх шапка возвращается: оставляем место под неё
+      // разделы без совпадений в меню слева приглушаем
+      document.querySelectorAll('.ptoc__list a, #toc-track a').forEach(function (a) {
+        var sec = document.querySelector(a.getAttribute('href'));
+        a.classList.toggle('is-off', !!q && !!sec && sec.hidden);
+      });
+      var top = priceList.getBoundingClientRect().top + window.scrollY - offset;
+      if (window.scrollY > top + 4) window.scrollTo({ top: top, behavior: 'auto' });
+    };
+    priceQs.forEach(function (i) { i.addEventListener('input', function () { priceFilter(i); }); });
     // разделы прайса: стрелки листают ленту, крайние гаснут
     var tocTrack = document.getElementById('toc-track');
     var tocArrows = document.querySelector('.toc__arrows');
@@ -144,7 +157,7 @@
             var on = l.getAttribute('href') === '#' + en.target.id;
             l.classList.toggle('is-on', on);
             if (on && window.pageYOffset > 300 && l.closest('.toc')) l.parentNode.scrollTo({ left: l.offsetLeft - l.parentNode.clientWidth / 2 + l.offsetWidth / 2, behavior: SMOOTH });
-            if (on && l.closest('.ptoc')) { var box = l.closest('.ptoc'); if (l.offsetTop < box.scrollTop || l.offsetTop > box.scrollTop + box.clientHeight - 40) box.scrollTo({ top: l.offsetTop - box.clientHeight / 3, behavior: SMOOTH }); }
+            if (on && l.closest('.ptoc')) { var box = l.closest('.ptoc__list') || l.closest('.ptoc'); if (l.offsetTop < box.scrollTop || l.offsetTop > box.scrollTop + box.clientHeight - 40) box.scrollTo({ top: l.offsetTop - box.clientHeight / 3, behavior: SMOOTH }); }
           });
         });
       }, { rootMargin: '-40% 0px -55% 0px' });

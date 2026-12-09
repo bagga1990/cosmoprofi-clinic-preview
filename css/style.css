@@ -2151,3 +2151,22 @@ h2.h2,.sec-head h2,.block__head h2,.cn-split__side .block__head h2,.tm__intro h2
 }
 .p-hero--nophoto .hero__team .note{color:rgba(240,222,204,.8)}
 @media (min-width:1101px){.p-hero--short .p-hero__lead{grid-column:2;grid-row:2;align-self:end;margin-bottom:.6em}}
+
+/* ---------- прайс: поиск рядом с результатами (09.12.2026) ---------- */
+@media (min-width:1181px){
+  .ptoc{display:flex;flex-direction:column;overflow:hidden;padding:10px 10px 0}
+  .ptoc__list{position:relative;overflow:auto;min-height:0;scrollbar-width:none;padding-bottom:18px}
+  .ptoc__list::-webkit-scrollbar{display:none}
+  .ptoc .pq{flex:none;max-width:none;margin-bottom:6px}
+}
+.pq input{height:44px;background:var(--tint-sand);box-shadow:none;padding-left:44px;font-size:14px}
+.pq input:focus{background:var(--white);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.pq svg{left:16px}
+.toc--bar .pq{display:none}
+@media (max-width:1180px){
+  .toc--bar .toc__bar{flex-wrap:wrap}
+  .toc--bar .pq{display:block;flex:1 1 100%;max-width:none}
+  .toc--bar .toc__in{flex:1 1 0;min-width:0}
+}
+.ptoc__list a.is-off,#toc-track a.is-off{opacity:.4}
+@media (min-width:1101px){.p-hero--nophoto .p-hero__card > .note{grid-row:3;align-self:start}}
