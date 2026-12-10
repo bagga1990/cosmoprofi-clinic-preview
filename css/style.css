@@ -143,7 +143,7 @@ h2.h2{font-size:clamp(32px,3.6vw,52px);line-height:1.02}
 .who__name{font:500 18px/1.2 var(--f-head);letter-spacing:-.02em;margin-top:14px}
 .who__inc{font-size:13px;line-height:1.45;color:var(--ink-2);margin-top:6px;max-width:none!important}
 .who__inc b{font-weight:500;color:var(--ink)}
-.who__price{font:500 clamp(30px,2.6vw,40px)/1 var(--f-head);letter-spacing:-.03em;margin-top:auto;padding-top:20px}
+.who__price{font:500 26px/1 var(--f-head);letter-spacing:-.03em;margin-top:auto;padding-top:20px}
 .who .btn{margin-top:14px}
 
 /* ---------- популярные процедуры ---------- */
