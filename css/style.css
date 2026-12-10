@@ -2180,3 +2180,8 @@ h2.h2,.sec-head h2,.block__head h2,.cn-split__side .block__head h2,.tm__intro h2
 .promo-band--cta p{max-width:520px;margin-top:18px;color:rgba(251,246,239,.8);font-size:16px;line-height:1.5}
 .promo-band--cta > .btn{align-self:end}
 @media (max-width:760px){.promo-band--cta{grid-template-columns:1fr}.promo-band--cta > .btn{justify-self:start}}
+
+/* ---------- форма: ссылка на политику рядом с согласием (152-ФЗ ст. 18.1 ч. 2), 10.12.2026 ---------- */
+.consent:has(+ .consent__note){margin-bottom:6px}
+.booking__form > .consent__note{max-width:none;margin:0 0 26px;padding-left:32px;font-size:13px;line-height:1.45;color:var(--ink-3)}
+.consent__note a{color:var(--ink-2);border-bottom:1px solid var(--ink-3)}
