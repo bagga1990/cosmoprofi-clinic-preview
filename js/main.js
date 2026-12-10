@@ -921,7 +921,8 @@
       }
     };
 
-    // заголовок первого экрана: две строки, а самый длинный — три
+    // заголовок первого экрана: кегль одинаковый на всех страницах (решение владельца 10.12.2026),
+    // длинный просто переносится; ужимаем, только если одно слово не влезает по ширине или выходит больше четырёх строк
     var h1 = document.querySelector('.p-hero h1');
     var fitTitle = function () {
       if (!h1) return;
@@ -935,7 +936,7 @@
         }
         return false;
       };
-      if (!tryLines(2) && !tryLines(3)) h1.style.fontSize = '';
+      if (!tryLines(4)) h1.style.fontSize = '';
     };
 
     var run = function () { fitTitle(); fit(); };
